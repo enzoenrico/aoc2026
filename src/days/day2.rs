@@ -118,8 +118,9 @@ pub fn part1(input: &str) -> String {
 }
 
 pub fn part2(input: &str) -> String {
-    // sort the string by max distance
-    let order = vec!["r", "o", "y", "g", "b", "v"];
+    // every step that doesn't move forward costs a lap (6), so do the r's first
+    // while still on r, then walk the rest backwards: v b g y o
+    let order = vec!["r", "v", "b", "g", "y", "o"];
     let mut goy: Vec<&str> = input.trim().split("").filter(|&a| a != "").collect();
     goy.sort_by_key(| item | {
         order
@@ -128,5 +129,6 @@ pub fn part2(input: &str) -> String {
             .unwrap_or(usize::MAX)
     });
     println!("{:?}", goy);
-    return String::new();
+    let g: &str = &goy.join("");
+    return self::part1(g);
 }
