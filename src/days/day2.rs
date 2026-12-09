@@ -119,7 +119,14 @@ pub fn part1(input: &str) -> String {
 
 pub fn part2(input: &str) -> String {
     // sort the string by max distance
-    let goy: Vec<&str> = input.trim().split("").filter(|&a| a != "").collect();
-    let mut goy = 
+    let order = vec!["r", "o", "y", "g", "b", "v"];
+    let mut goy: Vec<&str> = input.trim().split("").filter(|&a| a != "").collect();
+    goy.sort_by_key(| item | {
+        order
+            .iter()
+            .position(|x| x == item)
+            .unwrap_or(usize::MAX)
+    });
+    println!("{:?}", goy);
     return String::new();
 }
